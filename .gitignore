@@ -1,0 +1,11 @@
+/data/
+/models/
+/target/
+/runs/
+*.safetensors
+*.gguf
+*.jsonl
+.env*
+.venv/
+__pycache__/
+.ruff_cache/

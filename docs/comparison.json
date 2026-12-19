@@ -1,0 +1,108 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "device_mib": 16311,
+    "driver": "590.44.01",
+    "cuda": "13.1",
+    "rust": "1.100.0"
+  },
+  "model": {
+    "target": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+    "assistant": "google/gemma-4-E4B-it-assistant",
+    "assistant_revision": "8d0031ea8c2109e2b1e86bb9368a4539b537f80a",
+    "precision": "BF16",
+    "generation": "greedy, thinking disabled, batch 1"
+  },
+  "timing": {
+    "date": "2026-12-19",
+    "transport": "loopback HTTP streaming",
+    "start": "request dispatch",
+    "end": "last generated token ID",
+    "warmup_requests_per_block": 1,
+    "distinct_training_prompts": 32,
+    "orders": 6,
+    "input_tokens": 512,
+    "output_tokens": 128,
+    "decode_rate": "127 / (last - first) in seconds",
+    "p95": "nearest rank over 192 requests",
+    "memory": "device-wide peak sampled every 10 ms",
+    "worker_sha256": "ca1d75263ee8d6108a746b3b3e8a08b7da811bb8c4e71a1efb109c32f8f64612"
+  },
+  "quality": {
+    "generation_date": "2026-12-17",
+    "rescored": "2026-12-19",
+    "scope": "Prior resident build, archived predictions. No new GSM8K generation for this table.",
+    "worker_sha256": "004e8af79e2a0c633258ec51626205db6a8584aa11b4ac4750905777a0d9e410",
+    "dataset": "GSM8K test",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "test_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "questions": 1319,
+    "cap": 1024,
+    "stop": "natural, malformed and capped answers count as wrong"
+  },
+  "engines": {
+    "rust": {
+      "build": "Ultrafast 0.1.0, resident embeddings",
+      "mtp_depth": 10,
+      "median_decode_tokens_per_second": 147.149983,
+      "median_of_round_medians_ms": 938.619277,
+      "median_ttft_ms": 75.61834,
+      "p95_ms": 1192.2463,
+      "peak_mib": 15342,
+      "requests": 192,
+      "round_median_range_ms": [
+        938.044,
+        939.922
+      ],
+      "gsm8k_correct": 1222
+    },
+    "llama_cpp": {
+      "build": "llama.cpp b13368, BF16 GGUF, full GPU offload",
+      "mtp_depth": 6,
+      "batch": 512,
+      "microbatch": 512,
+      "median_decode_tokens_per_second": 131.323435,
+      "median_of_round_medians_ms": 1069.934651,
+      "median_ttft_ms": 105.600111,
+      "p95_ms": 1228.409159,
+      "peak_mib": 10006,
+      "requests": 192,
+      "round_median_range_ms": [
+        1065.451,
+        1072.147
+      ],
+      "gsm8k_correct": 1219
+    },
+    "vllm": {
+      "build": "vLLM 0.33.0, eager, prefix caching off",
+      "mtp_depth": 10,
+      "cpu_offload_gib": 0.25,
+      "median_decode_tokens_per_second": 111.914365,
+      "median_of_round_medians_ms": 1486.082696,
+      "median_ttft_ms": 356.117537,
+      "p95_ms": 1895.622817,
+      "peak_mib": 16210,
+      "requests": 192,
+      "round_median_range_ms": [
+        1484.199,
+        1510.357
+      ],
+      "gsm8k_correct": 1222
+    }
+  },
+  "sha256": {
+    "data/llama-bin/llama-server": "271621eccffd1f5077b579eec0999b26cf3e737c03ca9aae07f010aa5385f8e1",
+    "data/llama-bin/libllama.so": "4a4af42317bf9012e9eb75fd9702ef4e3009d73d673f1a500aaf30b3a3bd8aae",
+    "data/llama-bin/libggml-cuda.so": "66b124ac02b624faf7890b25c7dba70783aa25676f896b1531c98b438fdc8291",
+    "data/trace.json": "42e7bde81c61035c230a3384ad99b7a27c2c01d2fb18b32a714b31675ae520b4",
+    "data/warmup.json": "7ed6199fe74403da818ce5a46ef5ad320644dc18439233bed922ec6e14d2f5e9",
+    "data/gemma/model.safetensors": "cfbd3d2f1cd71bd471c37fe2bf8546d5028d41e5736f64e1ca6c6b8893125503",
+    "data/assistant/model.safetensors": "12875062fc25c51e8fa9b62abd2de7ad48b7d63f8559d5d604fbd5a3d6bcff16",
+    "data/gemma-bf16.gguf": "87987f76ddbf433e4819cc982584ac4cd8cc1927afb1cf78294018bf0d260b81",
+    "data/assistant-bf16.gguf": "8ba46437f326c3e386b793eb5f716914ef3feaa8f4cff8771a57f322157ff053",
+    "data/gemma/tokenizer.json": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc",
+    "data/gemma/generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+    "data/gemma/chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5"
+  }
+}

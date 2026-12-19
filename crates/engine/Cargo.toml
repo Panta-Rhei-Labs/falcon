@@ -1,0 +1,18 @@
+[package]
+name = "ultrafast-engine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ultrafast-kernels = { path = "../kernels" }
+tokenizers = { version = "0.23", default-features = false, features = ["fancy-regex"] }
+clap = { version = "4", features = ["derive"] }
+
+[features]
+embedding-cache = []

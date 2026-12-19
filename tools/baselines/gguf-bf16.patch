@@ -1,0 +1,17 @@
+--- conversion/base.py
++++ conversion/base.py
+@@ -1644 +1644,13 @@
+-            old_dtype = data_torch.dtype
++            old_dtype = data_torch.dtype
++
++            # The two E4B embedding tables already contain final BF16 bytes.
++            # Avoid transient FP32 copies during the upstream round trip.
++            if (self.model_arch == gguf.MODEL_ARCH.GEMMA4
++                    and self.ftype == gguf.LlamaFileType.MOSTLY_BF16
++                    and old_dtype == torch.bfloat16
++                    and name.endswith(("embed_tokens.weight", "embed_tokens_per_layer.weight"))):
++                for target, tensor in self.modify_tensors(data_torch, name, None):
++                    raw = tensor.view(torch.uint8).numpy()
++                    logger.info("Copy BF16 %s to %s, shape %s", name, target, tensor.shape)
++                    self.gguf_writer.add_tensor(target, raw, raw_dtype=gguf.GGMLQuantizationType.BF16)
++                continue
